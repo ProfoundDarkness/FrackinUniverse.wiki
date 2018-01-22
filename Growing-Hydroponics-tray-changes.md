@@ -2,24 +2,24 @@ This wiki outlines the changes I've made to the Growing and Hydroponics tables a
 
 # Object configuration options
 NOTES
-  * When I say minimum in the settings below, the minimums aren't actually checked currently but the given values are sane minimum to my mind.  Some bad behaviour is possible with values too low and I'll probably add in additional checks against such bad behaviour values (ie growth being set to 0 or liquid item's water value being 0).
+  * Defaults I mention below are the current sanity check values.  Some of those checks may fall away though one should stick by the values given.  A special case to explain, when I say "minimum > 0" what I mean is that any value down to but not including 0 is acceptable.  So not only is 1 fine but 0.1 is also fine.
   * While quite often decimal values (ie 1.2 or 0.3) can be used there are only a few places such make much sense.  Parameters connected to growth for example.  Such as "isn_baseGrowthPerSecond" or "isn_defaultWaterUse" or in "isn_waterInputs" - 'watervalue' or 'growthboost' or some values connected to "isn_fertInputs" such as 'water used' or 'growth boost'
 
 ## General parameters
-- "isn_requiredPower" number, default 0, minimum 0.  0 indicates the device is unpowered.  1 or greater indicates it is powered and will have different growth rate when insufficient power.
+- "isn_requiredPower" number, default 0, minimum (unenforced) 0.  0 indicates the device is unpowered.  1 or greater indicates it is powered and will have different growth rate when insufficient power.  Values less than 0 currently have the same meaning as 0.
 - "isn_growSaplings" boolean (true/false), default false.  If false indicates that this tray will consider sapling an invalid object and won't grow them.  True means that saplings will be grown.
-- "isn_baseGrowthPerSecond" number, default 4, minimum 1.  This is how quickly the plant will grow in the tray with no other modifications (ie no fertilizer, using basic water).
+- "isn_baseGrowthPerSecond" number, default 4, minimum > 0.  This is how quickly the plant will grow in the tray with no other modifications (ie no fertilizer, using basic water).
 - "isn_defaultSeedUse" number, default 4, minimum 1.  This is how many seeds the tray should use by default when starting a new plant.  The visual graphic (at the time) shows 4 plants growing which is where this comes from.
 - "isn_baseYields" number, default 4, minimum 1.  This is how many drops from the plant will arive.  The seed use above is 4 so set this to 4.  This value is NOT linked to anything so if desired can use 4 seeds and set this to 1 to only get 1 yield out of those 4 seeds.
 - "isn_defaultWaterUse" number, default 4, minimum 1.  This is how much water the tray should use per growth stage of the plant.  Plants generally have 2 or 3 stages (2 in annual, 3 in perennial).  The value 4 comes from 4 seeds being used.  This value is NOT linked to anything and can keep 4 seeds watered with 1 water unit by setting this to 1 if desired.
-- "isn_unpoweredGrowthRate" number, default 0.434782609 (effectively 0.434783), minimum 0.  This is a rate (multiplication not addition).  This is how much to adjust growth rate of a powered tray when insufficient power.
-- "isn_maxFastForwardCycles" number, default 2, minimum 0.  This limits how many fast forward cycles can be completed before disallowing any more.  A bit like plants the growing tray can handle growth for while it's not in an active chunk.  Unlike a plant trays handle water and harvest automatically.  A value of 0 allows the plant to finish the current cycle but no more.  A value of 1 lets the tray finish the current cycle and then up to one more complete cycle, and so on...  See Cycles below for an explanation of this.  A side effect of setting this to 1 or higher is any excess growth time to get a plant to the end of it's current growth cycle (stage) which wasn't used is refunded even when it's in an active chunk.  A value of 0 will throw this time away and cause plants to grow just a little bit slower than they might otherwise, even slower than if the fast forward mechanic wasn't in. For example, if this value is 1 and the plant is only 1 point from going to stage 2 and this update would have grown it 4 points, those other 3 points are 'saved' for the next update.
-- "isn_freePowerSeconds" number, default 10, minimum 0.  Deals with fast forward mechanics on powered devices.  This is the wiggle room that the tray has to stay in powered state (only using "isn_requiredPower") while allowing for more than one "scriptDelta" amount of time to be processed.  Recommend this to be no smaller than 4 times "scriptDelta" or the tray can switch internally to unpowered mode a bunch.  Recommend keeping this value relatively small or exploits to get extra growth from less power will get more common.  Current value is potentially exploitable to very little gain and only by those with very fast systems.
+- "isn_unpoweredGrowthRate" number, default 0.434782609 (effectively 0.434783), minimum > 0.  This is a rate (multiplication not addition).  This is how much to adjust growth rate of a powered tray when insufficient power.
+- "isn_maxFastForwardCycles" number, default 2, minimum 0.  This limits how many fast forward cycles can be completed before disallowing any more.  A bit like plants the growing tray can handle growth for while it's not in an active chunk.  Unlike a plant trays handle water and harvest automatically.  A value of 0 allows the plant to finish the current cycle but no more.  A value of 1 (recommended minimum) lets the tray finish the current cycle and then as much as one more complete cycle, and so on...
+- "isn_freePowerSeconds" number, default 10, minimum 2 times "scriptDelta".  Deals with fast forward mechanics on powered devices.  This is the wiggle room that the tray has to stay in powered state (only using "isn_requiredPower") while allowing for more than one "scriptDelta" amount of time to be processed.  Recommend this to be no smaller than 4 times "scriptDelta" or the tray can switch internally to unpowered mode a bunch.  Recommend keeping this value relatively small or exploits to get extra growth from less power will get more common.  Current value is potentially exploitable to very little gain and only by those with very fast systems.
 
 ## Other parameters
 "isn_waterInputs" - "itemname" : [watervalue,growthboost]
 - itemname = string, the itemname (internal Starbound item name, same as you'd use with spawnitem) which can be consumed by the tray when it needs to.
-- watervalue = number, minimum > 0 (can be a decimal point but not 0, ie 0.01).  How much internal water units this item is worth when consumed.
+- watervalue = number, minimum > 0.  How much internal water units this item is worth when consumed.
 - growthboost = number, minimum 0, how much additional growth that is generated from consuming this item.  That is additive not multiplicative.  0 means no additional growth, values higher than 0 are additional growth.
 
 ex: "liquidhealing" : [8, 3]
@@ -31,7 +31,7 @@ ex: "liquidhealing" : [8, 3]
 "isn_fertInputs" - "itemname" : [seeds used, water used, growth boost, additional yields]
 - itemname = string, the itemname (internal Starbound item name, same as you'd use with spawnitem) which can be consumed by the tray when it needs to.  NOTE: Fertilizer is consumed per growth cycle (from 0 to fully grown) so it's best to place fertilizer into the tray BEFORE placing the seed.
 - seeds used = number, minimum 1, how many seeds this fertilizer causes to be used by the tray when growing.  This replaces "isn_defaultSeedUse" so if "isn_defaultSeedUse" = 2 and this value is 4 then the tray will use 4 seeds when growing.
-- water used = number, minimum 1, how much water the fertilizer causes to be used throughout the growth cycle of the plant.  If "isn_defaultWaterUse" is set to 3 and water used value is 1 then only 1 water will be used per plant stage.
+- water used = number, minimum > 0, how much water the fertilizer causes to be used throughout the growth cycle of the plant.  If "isn_defaultWaterUse" is set to 3 and water used value is 1 then only 1 water will be used per plant stage.
 - growth boost = number, minimum 0, how many additional growth per second throughout the entire growth cycle the plant will have.  This is added onto "isn_baseGrowthPerSecond"
 - additional yields = number, minimum 0, how many additional yields from the plant will be given when the plant finishes growing with this fertilizer.  This is added onto "isn_baseYields"
 
@@ -44,6 +44,15 @@ ex: "liquidorganicsoup" : [2,1,2,1]
 
 ## Cycles
 A cycle can mean one of two things rather interchangeably and are usually used in reference to fast forward mechanic.  The reason for the interchangeability the code path used for both contexts is nearly identical.  A cycle can refer to either the complete growth of a plant from 0 through whatever it takes to finish it's growth into harvest, this is the typical context.  The other meaning of cycle is the time it takes for a plant to complete it's current growth stage and move into the next.  Most plants have 2 stages, others often have 3.  I'm trying to be a bit more specific about which of those contexts I mean but I haven't caught all my ambiguity yet.
+
+## more on isn_maxForwardCycles
+For balance consideration I'd suggest a value no lower than 1 as that will largely retain normal plant growth times even while someone is standing near by, a value of 0 will routinely truncate growth which was paid for in resources but not applied since the plants are only grown enough to complete a stage of growth.
+
+For Growing Trays I'd suggest a value no higher than 7 which given it's scriptDelta translates into about (less than) 1 minute's worth of fast forward updates.  3 translates into about (less than) 30 seconds of fast forward updates.
+
+For Hydroponics Trays I'd suggest no more than 60.  That value seems insane to me for reasons crossing into territory I'm not experienced enough to weigh in on.  It would only take a Hydroponics Tray 1 minute to get through that many fast forward updates.  30 updates in 30 seconds...  Can use the fact that this is per object to give hydroponics trays a boost since they have slower fast forward growth (unpowered).  Basically a player with hydroponics trays can be away from home for longer.
+
+There is also the crazy idea of having additional growing trays with different balance mechanics and lots of fast forward updates (but lots of resources used).  It's a unified code base shared between the current growing tray and hydroponics tray, there is no reason others couldn't be made and use the same Lua but different settings...
 
 # Mechanics in old vs new context
 Old - Seed->Single item drop table, FU has to know about the seed and only drops one thing from it even if the seed data says to drop something else or several other things potentially. Saplings had a fixed drop count on the hydroponics tray (but did determine what type of item to drop I think).  
