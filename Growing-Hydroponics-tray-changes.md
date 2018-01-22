@@ -57,7 +57,7 @@ Old - Fertilizer had one of 7 values configurable by item type, value used in Lu
 New - Each fertilizer item can independently configure seed use, fluid use, growth enhancement, yield enhancement.  ie Not restricted to one of 7 options per fertilizer item and available in object file.
 
 Old - Perennial seeds are treated like annual, the tray doesn't know or care about a difference.  
-New - Perennial seeds are treated differently.  Perennial plants don't always proceed through all the growth stages again, they reset to some previous stage.  Meaning the second and subsequent growth cycles are (often) shorter.  Also the tray generally doesn't consume more seeds for the perennial plant.  More details below in Additional mechanics notes - [Perennials](##perennials).
+New - Perennial seeds are treated differently.  Perennial plants don't always proceed through all the growth stages again, they reset to some previous stage.  Meaning the second and subsequent growth cycles are (often) shorter.  Also the tray generally doesn't consume more seeds for the perennial plant.  More details below in Additional mechanics notes - Perennials.
 
 Old - Breaking the tray while it's growing means you only get the items in storage.  
 New - Breaking the tray while it's growing means you not only get the items in storage but the seeds that were being grown too, just like regular plants.  Only annual plant seeds are fully consumed and then only when growth has finished and it was harvested.  Exception to this is when something goes wrong or breaks so you really shouldn't use your only perennial seeds.
