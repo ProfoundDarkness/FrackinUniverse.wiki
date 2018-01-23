@@ -1,0 +1,5 @@
+This is a slapdash wiki tossed together to both help those using the overhauled fu_growingtray and isn_hydrponics tray and help those working on/reviewing the overhaul in communications of it's state without having to code dive all the time.  Both objects now use the same unified lua code base since near 99% of what they both do is mechanically identical.
+
+[object configuration options] - Information on how to configure the objects, try to shy away from details under the hood.
+
+[old massive page] - the old page I'm using as a reference to put together something easier to follow instead of one big flat document.
