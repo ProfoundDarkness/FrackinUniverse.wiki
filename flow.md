@@ -1,6 +1,6 @@
 This is intended as an overview, as such there are some bits which can be glossed over quite heavily.
 
-A general overview of growth concept.  With the fast forward mechanic we need to computed growth until something happens mechanism instead of just throwing all our growth in at once and seeing what happened later.
+A general overview of growth concept.  With the fast forward mechanic we need to compute growth until something happens.
 
 ### Update
 * Notify item transfer system but only if at least one second has passed since last update. (same as 'old')
