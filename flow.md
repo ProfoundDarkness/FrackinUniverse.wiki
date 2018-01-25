@@ -12,7 +12,7 @@ General growth concept:  With the fast forward mechanic we need to compute growt
 * Use the amount of time passed since last successful update as a basis for how much growth we should do.
 * If we are a powered device then... (this is placed in the same ordered position as the 'old' code had it relative to similar 'old' tasks)
   * If the amount of time since the last update is over a certain value, don't draw power but DO reduce the growth rate like we don't have power.
-  * Otherwise attempt to draw some power which if it succeeds turn the lights on, if it fails turn the lights out and reduce growth rate.
+  * Otherwise attempt to draw some power (amount of power is the same as 'old' code, using dt variable) which if it succeeds turn the lights on, if it fails turn the lights out and reduce growth rate.
 * Consider how much growth has completed in previous updates and update our graphics. (same as 'old')
 * Compute how much growth we should make (taking into account all variables).  If the amount of new growth doesn't reach the end of a growth stage then just tack on the new growth (basically like 'old').  Otherwise ...
   * If enough time has passed to grow to harvest then attempt to do that IF we have enough 'water' for remaining stages to do so (consumes the 'water' to make it).
