@@ -13,7 +13,7 @@ A general overview of growth concept.  With the fast forward mechanic we need to
 * If we are a powered device then...
   * If the amount of time since the last update is over a certain value, don't draw power but DO reduce the growth rate like we don't have power.
   * Otherwise attempt to draw some power which if it succeeds turn the lights on, if it fails turn the lights out and reduce growth rate.
-* Compute how much growth has completed and update our graphics.
+* Consider how much growth has completed in previous updates and update our graphics. (same as 'old')
 * Compute how much growth we should make (taking into account all variables).
   * If enough time has passed to grow to harvest then attempt to do that IF we have enough 'water' for remaining stages to do so.
   * If there isn't sufficient 'water' or there wasn't enough growth to reach harvest then grow enough to the next stage.
