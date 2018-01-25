@@ -17,7 +17,7 @@ A general overview of growth concept.  With the fast forward mechanic we need to
 * Compute how much growth we should make (taking into account all variables).  If the amount of new growth doesn't reach the end of a growth stage then just tack on the new growth (basically like 'old').  Otherwise ...
   * If enough time has passed to grow to harvest then attempt to do that IF we have enough 'water' for remaining stages to do so (consumes the 'water' to make it).
   * If there isn't sufficient 'water' or there wasn't enough growth to reach harvest then grow enough to the next stage.
-  * Either way we may refund unused growth time for later updates.
+  * Either way if we haven't used up all our fast forward cycles we refund unused growth time for later updates.
 * Check if we have enough growth to enter the next non-harvest growth stage and if so attempt to consume some 'water' and remember how that went (dry or not dry).
 * If we are dry then end this update here.
 * Check if we are fully grown and ready for harvest.
