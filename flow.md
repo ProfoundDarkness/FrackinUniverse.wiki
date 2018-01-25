@@ -2,18 +2,6 @@ This is intended as an overview, as such there are some bits which can be glosse
 
 A general overview of growth concept.  With the fast forward mechanic we need to computed growth until something happens mechanism instead of just throwing all our growth in at once and seeing what happened later.
 
-### Branch 'take in seeds'
-* Make sure we have a valid seed in the seed slot, if not fail out of this task.
-* Learn about the seed, taking note of key details.  (This can fail out too due to an error in the seed or process.)
-* Establish growth settings assuming no fertilizer.
-* Check for fertilizer, adjust settings if found.
-* Verify we have enough seeds to continue, if not fail out of this task.
-* Compute growth stage time, potentially failing out of this task if that fails.
-* Consume items (fertilizer if present, some water, and some seeds).
-* Resume normal flow.
-
-Continue a typical 'has seeds internal' update
-
 ### Update
 * Notify item transfer system but only if at least one second has passed since last update. (same as 'old')
 * Signal the power system that we aren't drawing power right now. (same as 'old')
@@ -35,6 +23,16 @@ Continue a typical 'has seeds internal' update
 * Check if we are fully grown and ready for harvest.
 * If we harvest then for every yield count we generate drops for the seed and place said drops into the sendOrStoreItems system.
 * Try to recycle the current plant (see below).  If that process fails (ie insufficient seeds for annual plant) then we will be left in a state of no seed data.
+
+### Branch 'take in seeds'
+* Make sure we have a valid seed in the seed slot, if not fail out of this task.
+* Learn about the seed, taking note of key details.  (This can fail out too due to an error in the seed or process.)
+* Establish growth settings assuming no fertilizer.
+* Check for fertilizer, adjust settings if found.
+* Verify we have enough seeds to continue, if not fail out of this task.
+* Compute growth stage time, potentially failing out of this task if that fails.
+* Consume items (fertilizer if present, some water, and some seeds).
+* Resume normal flow.
 
 ### Plant Recycling
 Very simply this checks if we have a plant appropriate for recycling (ie a perennial) and if so do almost the same thing as 'take in seeds' except that we don't consume additional seeds and we adjust our computed growth time based on how a perennial plant works instead of from the beginning.
