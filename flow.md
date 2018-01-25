@@ -7,7 +7,7 @@ A general overview of growth concept.  With the fast forward mechanic we need to
 * Signal the power system that we aren't drawing power right now. (same as 'old')
 * Perform check if we have seed data and if not then attempt 'take in seeds'.  Continue if that succeeds.  Should that fail and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here also forgets any saved time for fast forwards.
 * Check if previous 'water' use failed (we are dry), if that is the case then try to use more 'water' and if that fails and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here will also forget any saved time for fast forwards.
-* Figure out how much time has passed since the last successful update (accounts for being out of an active chunk), default to script's deltaTime (dt) in seconds.
+* Figure out how much time has passed since the last successful update (accounts for being out of an active chunk), default to script's deltaTime in seconds (dt variable).
 * Signal the power mechanic that we ARE using power (same as 'old' but different place to be more inline with how other powered devices appear to function, that is the variable is set to true before drawing power).
 * Use the amount of time passed since last successful update as a basis for how much growth we should do.
 * If we are a powered device then...
