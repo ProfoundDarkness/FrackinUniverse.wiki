@@ -3,7 +3,7 @@ This is intended as an overview, as such there are some bits which can be glosse
 A general overview of growth concept.  With the fast forward mechanic we need to compute growth until something happens.
 
 ### Update
-* Notify item transfer system but only if at least one second has passed since last update. (same as 'old')
+* 'Ping' the item transfer system but only if at least one second has passed since last update. (same as 'old')
 * Signal the power system that we aren't drawing power right now. (same as 'old')
 * Perform check if we have seed data and if not then attempt 'take in seeds'.  Continue if that succeeds.  Should that fail and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here also forgets any saved time for fast forwards.
 * Check if previous 'water' use failed (we are dry), if that is the case then try to use more 'water' and if that fails and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here will also forget any saved time for fast forwards.
