@@ -2,4 +2,6 @@ This is a slapdash wiki tossed together to both help those configuring the overh
 
 [Object Configuration Options](config) - Information on how to configure the objects using this script.
 
+[Code flow](flow) - Information on how the current implementation works.
+
 [old massive page](old) - The old page I'm using as a reference to put together something easier to follow instead of one big flat document.
