@@ -2,21 +2,22 @@ This is intended as an overview, as such there are some bits which can be glosse
 
 A general overview of growth concept.  With the fast forward mechanic we need to computed growth until something happens mechanism instead of just throwing all our growth in at once and seeing what happened later.
 
-### Check branch without seeds internal
-* Attempt to take in seeds.
-* Learn about the seed and establish appropriate growth stage information.
+### Branch 'take in seeds'
+* Make sure we have a valid seed in the seed slot, if not fail out of this task.
+* Learn about the seed, taking note of key details.  (This can fail out too due to an error in the seed or process.)
+* Establish growth settings assuming no fertilizer.
 * Check for fertilizer, adjust settings if found.
-* Verify that we have enough seeds to begin, if not give up for now.
-* Consume one item in fertilizer slot.
-* Attempt to consume some 'water' and remember how that went.
-* Consume sufficient seeds to begin into internal store and return to normal update flow.
+* Verify we have enough seeds to continue, if not fail out of this task.
+* Compute growth stage time, potentially failing out of this task if that fails.
+* Consume items (fertilizer if present, some water, and some seeds).
+* Resume normal flow.
 
 Continue a typical 'has seeds internal' update
 
-### Update 'has seeds internal' (typical case)
+### Update
 * Notify item transfer system but only if at least one second has passed since last update. (same as 'old')
 * Signal the power system that we aren't drawing power right now. (same as 'old')
-* Perform check 'without seeds internal' if we don't have valid seed data right now.  Continue if that succeeds. Should that fail and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here also forgets any saved time for fast forwards.
+* Perform check if we have seed data and if not then attempt 'take in seeds'.  Continue if that succeeds.  Should that fail and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here also forgets any saved time for fast forwards.
 * Check if previous 'water' use failed (we are dry), if that is the case then try to use more 'water' and if that fails and we are a powered device, turn out the lights.  Either way on failure end the update here.  Failure here will also forget any saved time for fast forwards.
 * Figure out how much time has passed since the last successful update (accounts for being out of an active chunk), default to script's deltaTime in seconds.
 * Signal the power mechanic that we ARE using power (same as 'old' but different place to be more inline with how other powered devices appear to function, that is the variable is set to true before drawing power).
@@ -32,9 +33,12 @@ Continue a typical 'has seeds internal' update
 * Check if we have enough growth to enter the next non-harvest growth stage and if so attempt to consume some 'water' and remember how that went (dry or not dry).
 * If we are dry then end this update here.
 * Check if we are fully grown and ready for harvest.
-* If we harvest then for every yield count we generate drops for the seed and place said drops into the sendOrStoreItems system.  Then we look to recycle the plant.
+* If we harvest then for every yield count we generate drops for the seed and place said drops into the sendOrStoreItems system.
+* Try to recycle the current plant (see below).  If that process fails (ie insufficient seeds for annual plant) then we will be left in a state of no seed data.
 
 ### Plant Recycling
-Very simply this checks if we have a plant appropriate for recycling (ie a perennial) and so the same thing as 'without seeds internal' except that we don't consume additional seeds and we adjust our computed growth time based on how a perennial plant works.
+Very simply this checks if we have a plant appropriate for recycling (ie a perennial) and if so do almost the same thing as 'take in seeds' except that we don't consume additional seeds and we adjust our computed growth time based on how a perennial plant works instead of from the beginning.
 
-If something in there failed (ie seed is non-perennial) then we do exactly the same thing as 'without seeds internal' branch (we hand it off to that branch).
+This also does a check for if some new and different (but valid) seed has been placed in the seed slot, if there is a different seed then we pass execution flow off to 'take in seeds'.
+
+If something in there failed (ie seed is non-perennial) then we do hand execution off to 'take in seeds' branch.
