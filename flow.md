@@ -20,9 +20,9 @@ A general overview of growth concept.  With the fast forward mechanic we need to
   * Either way if we haven't used up all our fast forward cycles we refund unused growth time for later updates.
 * Check if we have enough growth to enter the next non-harvest growth stage and if so attempt to consume some 'water' and remember how that went (dry or not dry).
 * If we are dry then end this update here.
-* Check if we are fully grown and ready for harvest.
-* If we harvest then for every yield count we generate drops for the seed and place said drops into the sendOrStoreItems system.
-* Try to recycle the current plant (see below).  If that process fails (ie insufficient seeds for annual plant) then we will be left in a state of no seed data.
+* Check if we are fully grown and ready for harvest.  If not update ends here, if we harvest then ...
+  * For every yield count we generate drops for the seed and place said drops into the sendOrStoreItems system.  (nested loops, don't like it but it's necessary to **properly** generate seed drops and to get each item generated passed into the item system/container.)
+  * Try to recycle the current plant (see below).  If that process fails (ie insufficient seeds for annual plant) then we will be left in a state of no seed data.
 
 ### Branch 'take in seeds'
 * Make sure we have a valid seed in the seed slot, if not fail out of this task.
