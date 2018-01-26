@@ -52,7 +52,7 @@ The new shared code for hydroponics and growing trays use the seed's stages to d
 Additionally for further balancing options one can set how much of a growth boost (additive) the plants in the tray get from different liquids.  Having or making the right liquids can improve growth time (if configured to do so).
 
 ### Growing tray
-In order to match the water usage of the growing tray with the new code we set isn_defaultWaterUse to 1 (only growing 1 seed).  Assuming 2 water usage events due to the seed being an annual (1 usage on start, another from stage 1 to stage 2) then growing tray's should use 2.375 (4.75 / 2) items of liquidwater per growth stage.  In order to get that rate of item usage the liquidwater value should be 0.421.
+In order to match the water usage of the growing tray with the new code we set isn_defaultWaterUse to 1 (only growing 1 seed).  Assuming 2 water usage events due to the seed being an annual (1 usage on start, another from stage 1 to stage 2) then growing tray's should use 1.875 (3.75 / 2) items of liquidwater per growth stage.  A nice formula form: 1/((30/oldv)/2).
 
 ### Hydroponics tray
 In order to match water usage of hydroponics tray on the new code it's a tad more complicated.  The item liquidwater was worth 10 and the tray used 1 unit but 2 items.  We can simplify a bit, since the tray used 2 items to get 10 units the item value is really more like 5.  That is old water value of items divided by 2 is what they are really worth.
