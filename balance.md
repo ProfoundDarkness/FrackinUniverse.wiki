@@ -1,0 +1,65 @@
+This is a collection of notes on how the old trays worked vs the new code and includes information on how I attempted to replicate the old balance using the new code.
+
+In some cases very little needed to be done, for example isn_fertInputs, as the values were moved from a lookup table in Lua directly into the object file.
+
+# Growth Speed
+## Growing Tray
+### Old info
+Original growing tray took 30 updates. Has a scriptDelta of 500 which translates to 8.3 seconds between updates.  Meaning growing tray took 249 seconds (4.15 minutes) to grow.  Notably it only simulated 1 seed (had older code than Hydroponics tray).
+
+### In light of new code (my attempt to match)
+Plant data is used for growth, plants have a rough average of 20 to 40 minutes growth time, call it 30 minutes.  That's 1800 seconds.  In order to match that growth rate and ignoring other factors would need to set isn_baseGrowthRate to something like 7.23.  It's worth remembering that the growing tray has changed more than the Hydroponics tray code wise.
+
+## Hydroponics Tray
+### Old info
+Original hydroponics tray took 100 updates. Has a scriptDelta of 60 which translates to 1 second between updates.  Meaning the growing tray took 100 seconds or 1.67 minutes to grow.  Tray used 3 seeds but yielded between 3 and 5 items.  Will assume from that it simulated 3 plants.
+
+### In light of new code (my attempt to match)
+Much the same as growing tray, plants have that rough average of 30 minutes.  To match the growth rate of the hydroponics tray, and again ignoring other factors, would need to set isn_baseGrowthRate to 18.
+
+# isn_waterInputs
+## Original values (growing tray)
+* waterbucket = 8
+* liquidwater = 8
+* swampwater = 9
+* liquidblood = 9
+* pus = 9
+* liquidalienjuice = 10
+* liquidorganicsoup = 11
+* liquidaether = 12
+* liquidhealing = 15
+
+### Example (growing tray)
+Using liquidwater (the most common early on given the well) a growing tray would consume 1 unit of water per update meaning that over 30 updates it would consume 30 units of water or 3.75 (4) items of liquidwater.
+
+## Original values (hydroponics tray)
+* waterbucket = 10
+* liquidwater = 10
+* swampwater = 12
+* liquidblood = 12
+* pus = 13
+* liquidalienjuice = 15
+* liquidorganicsoup = 16
+* liquidaether = 18
+* liquidhealing = 20
+
+### Example (hydroponics tray)
+Using liquidwater again, a hydroponics tray would consume 1 unit of water per update but 2 items when it needed more water. So over 100 updates it would consume 100 units or 20 items of liquidwater.
+
+## In light of new code
+The new shared code for hydroponics and growing trays use the seed's stages to determine when to water, much like a plant in soil consumes the water in the soil at each stage change.  Additionally instead of using multiple items as hydroponics tray did it uses multiple internal water units.  Like how growth time is variable (using real seed data) the amount of water required is also variable in that not all plants have the same number of growing stages.  Most annual plants (when you harvest from soil they break and you have to replant) have 2 stages, most perennial plants (don't have to replant) have 3 initial growth stages and then 1 or more repeat stages.  In the balance examples below we will consider plants of 2 stages.
+
+Additionally for further balancing options one can set how much of a growth boost (additive) the plants in the tray get from different liquids.  Having or making the right liquids can improve growth time (if configured to do so).
+
+### Growing tray
+In order to match the water usage of the growing tray with the new code we set isn_defaultWaterUse to 1 (only growing 1 seed).  Assuming 2 water usage events due to the seed being an annual (1 usage on start, another from stage 1 to stage 2) then growing tray's should use 2.375 (4.75 / 2) items of liquidwater per growth stage.  In order to get that rate of item usage the liquidwater value should be 0.421.
+
+### Hydroponics tray
+In order to match water usage of hydroponics tray on the new code it's a tad more complicated.  The item liquidwater was worth 10 and the tray used 1 unit but 2 items.  We can simplify a bit, since the tray used 2 items to get 10 units the item value is really more like 5.  That is old water value of items divided by 2 is what they are really worth.
+
+So the old tray used 20 items to complete growth and now we have just 2 water use events instead of 100.  That means the tray should use 10 units of liquid water per growth stage.  Now for another wrinkle, that was for 3 seeds (3 plants).  So on a per seed basis the tray would need to use 3.34 items of liquidwater per growth stage.  So liquidwater's value should be 0.299
+
+# isn_fertInputs
+There isn't a lot of complicated stuff in here as both trays used the a single value which was an index into a lookup table in Lua code.  Both Lua files had the same copied table.  Basically what I did here was to expose the individual table values into the object's configuration and then removed the table.  This creates quite a bit more latitude for balancing.  For example if someone decides that there should be a slight difference between rottenfood and fu_mulch.
+
+Sure the old code could just modify both tables to add new table entries but this way we don't need to mess with the code as much.
