@@ -59,6 +59,8 @@ In order to match water usage of hydroponics tray on the new code it's a tad mor
 
 So the old tray used 20 items to complete growth and now we have just 2 water use events instead of 100.  That means the tray should use 10 units of liquid water per growth stage.  Now for another wrinkle, that was for 3 seeds (3 plants).  So on a per seed basis the tray would need to use 3.34 items of liquidwater per growth stage.  So liquidwater's value should be 0.299
 
+A handy formula: 1/(100/oldv/2/2) -> 1/(100/oldv/4)
+
 # isn_fertInputs
 There isn't a lot of complicated stuff in here as both trays used the a single value which was an index into a lookup table in Lua code.  Both Lua files had the same copied table.  Basically what I did here was to expose the individual table values into the object's configuration and then removed the table.  This creates quite a bit more latitude for balancing.  For example if someone decides that there should be a slight difference between rottenfood and fu_mulch.
 
