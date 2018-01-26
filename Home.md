@@ -4,4 +4,6 @@ This is a slapdash wiki tossed together to both help those configuring the overh
 
 [Code flow](flow) - Information on how the current implementation works.
 
+[Balance notes and observations](balance) - Various bits of information that may help in balancing things.
+
 [old massive page](old) - The old page I'm using as a reference to put together something easier to follow instead of one big flat document.
