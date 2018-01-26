@@ -68,7 +68,30 @@ So the old tray used 20 items to complete growth and now we have just 2 water us
 
 A handy formula: 1/(100/oldv/2/2) -> 1/(100/oldv/4)
 
-# isn_fertInputs
+## isn_fertInputs
 There isn't a lot of complicated stuff in here as both trays used the a single value which was an index into a lookup table in Lua code.  Both Lua files had the same copied table.  Basically what I did here was to expose the individual table values into the object's configuration and then removed the table.  This creates quite a bit more latitude for balancing.  For example if someone decides that there should be a slight difference between rottenfood and fu_mulch.
 
 Sure the old code could just modify both tables to add new table entries but this way we don't need to mess with the code as much.
+
+# Whole new mechanics
+Something which wasn't present in the 'old' trays was fast forward.  I basically left these values default (nothing in object).
+
+This means that the 'new' trays will do some growing while they aren't in an active chunk (see how plants work in Starbound for why).  The default is to allow for 2 'cycles' of growth.  There is more information to be found in [config](config) but basically shouldn't go lower than 1 for "isn_maxFastForwardCycles".
+
+As for higher values than 2, I have some observations to pass on about the tray's behaviour.  In general the issue that comes up is that the trays spread multiple 'cycles' over multiple updates and that means it can take real time to fast forward a plant.  Put simply the most time a tray will spend 'fast forwarding' is "isn_maxFastForwardCycles" * ("scriptDelta" / 60).  That is in seconds.  In general I'd advise going above 1 minute as a hard upper limit.
+
+## Growing Tray
+Growing tray has a scriptDelta of 500 which translates to 1 update per 8.3333 seconds.  So with the default the tray will, in the worst case, be 'fast forwarding' for 16.6667 seconds.
+
+30 seconds seems like a pretty decent max, going with 3 as a maxFastForwardCycle gets 25 seconds in the worst case of 'fast forwarding' which in playing with that didn't feel too bad.
+
+60 seconds is the hard upper limit IMO, going with 7 as a maxFastForwardCycle gets 58.3333 seconds in the worst case.  I didn't like how values much higher than this played out.
+
+## Hydroponics Tray
+Hydroponics tray has a scriptDelta of 60 which translates to 1 update per second.  So with the default the tray will, in the worst case, be 'fast forwarding' for 2 seconds.
+
+The hydroponics tray gives a bit more latitude in configuring.  Given the current mechanic of slightly punishing fast forward updates on hydroponics trays and the faster processing of fast forward updates, hydroponics trays can be allowed more fast forward updates.  The slight punishment I speak of is due to my lack of understanding of how power works fast forward updates of any kind are treated as if the tray is unpowered so as to avoid players exploiting the mechanic when they don't have enough power to run the tray properly.
+
+Anyway if one wanted to go with the hard upper limit of 60 seconds then setting maxFastForwardCycle to 60 means 1 minute's worth of fast forwards on the hydroponics tray.  They'd need to be gone a while for that to happen.  maxFastForwardCylce of 10 means 10 seconds of 'fast forward' mode, way more than the growing tray could do in less time.  This is where balance seems to leave how long the tray is stuck in 'fast forward' mode and towards how much absentee benefits one wants to give hydroponics tray users.
+
+IMO considering it's higher tier equipment I'd be a more liberal than on the Growing tray.  This hasn't been changed from the default as yet, same as Growing Tray, 2 cycles but in only 2 seconds.
