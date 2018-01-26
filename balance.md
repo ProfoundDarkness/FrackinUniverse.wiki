@@ -1,6 +1,13 @@
 This is a collection of notes on how the old trays worked vs the new code and includes information on how I attempted to replicate the old balance using the new code.
 
-In some cases very little needed to be done, for example isn_fertInputs, as the values were moved from a lookup table in Lua directly into the object file.
+In some cases very little needed to be done, for example some settings were hard coded in Lua are now exposed in the object.
+
+# Water use, seed use, yields...
+IMO seed use (without fertilizer) should roughly match the picture, which shows 4 plants.  Water use should also match seed use.  However I went with what the code set water use to from each 'old' tray (roughly) as well as seed use from the old trays.
+
+IMO Yields should also match seed use.  While a cursory glance at the old code would suggest that only 1 yield was being given in context of the whole code it basically did 1 yield per seed, roughly.  So that's why yield is set to 3 for hydroponics tray, it has 3 for seed use.
+
+All of the above discounts impact from fertilizer.
 
 # Growth Speed
 ## Growing Tray
