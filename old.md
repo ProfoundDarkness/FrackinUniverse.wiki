@@ -1,3 +1,7 @@
+WARNING: This page is rather outdated and there are, with few exceptions, more apt explanations of things in other pages.
+
+
+
 This wiki outlines the changes I've made to the Growing and Hydroponics tables as of 2018/01/22.  The primary goal of those changes is to add in and tweak the mechanics of a growing tray.  Hopefully these notes help those who would attempt balancing things out.
 
 # Object configuration options
