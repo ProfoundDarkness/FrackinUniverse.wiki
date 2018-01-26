@@ -7,14 +7,14 @@ In some cases very little needed to be done, for example isn_fertInputs, as the 
 ### Old info
 Original growing tray took 30 updates. Has a scriptDelta of 500 which translates to 8.3 seconds between updates.  Meaning growing tray took 249 seconds (4.15 minutes) to grow.  Notably it only simulated 1 seed (had older code than Hydroponics tray).
 
-### In light of new code (my attempt to match)
+### In light of new code
 Plant data is used for growth, plants have a rough average of 20 to 40 minutes growth time, call it 30 minutes.  That's 1800 seconds.  In order to match that growth rate and ignoring other factors would need to set isn_baseGrowthRate to something like 7.23.  It's worth remembering that the growing tray has changed more than the Hydroponics tray code wise.
 
 ## Hydroponics Tray
 ### Old info
 Original hydroponics tray took 100 updates. Has a scriptDelta of 60 which translates to 1 second between updates.  Meaning the growing tray took 100 seconds or 1.67 minutes to grow.  Tray used 3 seeds but yielded between 3 and 5 items.  Will assume from that it simulated 3 plants.
 
-### In light of new code (my attempt to match)
+### In light of new code
 Much the same as growing tray, plants have that rough average of 30 minutes.  To match the growth rate of the hydroponics tray, and again ignoring other factors, would need to set isn_baseGrowthRate to 18.
 
 # isn_waterInputs
