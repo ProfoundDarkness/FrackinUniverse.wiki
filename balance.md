@@ -3,11 +3,13 @@ This is a collection of notes on how the old trays worked vs the new code and in
 In some cases very little needed to be done, for example some settings were hard coded in Lua are now exposed in the object.
 
 # Water use, seed use, yields...
+It's worth noting that the bits below in this section discount fertilizer which is intended to alter the relationships between seeds, water, and yields.
+
+To my mind these 3 items are pretty closely linked in that when a plant is in soil (assuming it's single width) will consume 1 unit of water(roughly) for each stage and will produce 1 yield when harvested.  So if multiple seeds then more water used and more yields.
+
 IMO seed use (without fertilizer) should roughly match the picture, which shows 4 plants.  Water use should also match seed use.  However I went with what the code set water use to from each 'old' tray (roughly) as well as seed use from the old trays.
 
 IMO Yields should also match seed use.  While a cursory glance at the old code would suggest that only 1 yield was being given in context of the whole code it basically did 1 yield per seed, roughly.  So that's why yield is set to 3 for hydroponics tray, it has 3 for seed use.
-
-All of the above discounts impact from fertilizer.
 
 # Growth Speed
 ## Growing Tray
@@ -54,6 +56,8 @@ Using liquidwater (the most common early on given the well) a growing tray would
 Using liquidwater again, a hydroponics tray would consume 1 unit of water per update but 2 items when it needed more water. So over 100 updates it would consume 100 units or 20 items of liquidwater.
 
 ## In light of new code
+It can help to keep in mind how much water should be used by a single seed rather than thinking about how many seeds are actually in play.  Of course the point of NOT having these things linked is so that more room is available in balancing.
+
 The new shared code for hydroponics and growing trays use the seed's stages to determine when to water, much like a plant in soil consumes the water in the soil at each stage change.  Additionally instead of using multiple items as hydroponics tray did it uses multiple internal water units.  Like how growth time is variable (using real seed data) the amount of water required is also variable in that not all plants have the same number of growing stages.  Most annual plants (when you harvest from soil they break and you have to replant) have 2 stages, most perennial plants (don't have to replant) have 3 initial growth stages and then 1 or more repeat stages.  In the balance examples below we will consider plants of 2 stages.
 
 Additionally for further balancing options one can set how much of a growth boost (additive) the plants in the tray get from different liquids.  Having or making the right liquids can improve growth time (if configured to do so).
@@ -62,14 +66,16 @@ Additionally for further balancing options one can set how much of a growth boos
 In order to match the water usage of the growing tray with the new code we set isn_defaultWaterUse to 1 (only growing 1 seed).  Assuming 2 water usage events due to the seed being an annual (1 usage on start, another from stage 1 to stage 2) then growing tray's should use 1.875 (3.75 / 2) items of liquidwater per growth stage.  A nice formula form: 1/((30/oldv)/2).
 
 ### Hydroponics tray
-In order to match water usage of hydroponics tray on the new code it's a tad more complicated.  The item liquidwater was worth 10 and the tray used 1 unit but 2 items.  We can simplify a bit, since the tray used 2 items to get 10 units the item value is really more like 5.  That is old water value of items divided by 2 is what they are really worth.
+In order to match water usage of hydroponics tray on the new code it's a tad more complicated.  The item liquidwater was worth 10 and the tray used 1 unit.  The wrinkle is that it would use 2 items for those 10 units.  We can simplify a bit, since the tray used 2 items to get 10 units the item value is really more like 5.  That is 'old' water value of items divided by 2 is what they are really worth.
 
-So the old tray used 20 items to complete growth and now we have just 2 water use events instead of 100.  That means the tray should use 10 units of liquid water per growth stage.  Now for another wrinkle, that was for 3 seeds (3 plants).  So on a per seed basis the tray would need to use 3.34 items of liquidwater per growth stage.  So liquidwater's value should be 0.299
+So the 'old' tray used 20 items to complete growth and now we have just 2 water use events instead of 100.  That means the tray should use 10 units of liquidwater per growth stage.  Now for another wrinkle, that was for 3 seeds (3 plants).  So on a per seed basis the tray would need to use 3.34 items of liquidwater per growth stage.  So liquidwater's value should be 0.299
 
-A handy formula: 1/(100/oldv/2/2) -> 1/(100/oldv/4)
+A handy formula: 1/(100/oldv/4)
+
+The 4 comes from division by 2 (actual water value being oldv/2) and then another division by 2 in that we need to account for 2 growth stages (2 water use events).
 
 ## isn_fertInputs
-There isn't a lot of complicated stuff in here as both trays used the a single value which was an index into a lookup table in Lua code.  Both Lua files had the same copied table.  Basically what I did here was to expose the individual table values into the object's configuration and then removed the table.  This creates quite a bit more latitude for balancing.  For example if someone decides that there should be a slight difference between rottenfood and fu_mulch.
+There isn't a lot of complicated stuff in here as both trays used a single value which was an index into a lookup table in Lua code.  Both Lua files had the same copied table.  Basically what I did here was to expose the individual table values into the object's configuration and then removed the table.  This creates quite a bit more options for balancing without turning to code editing.  For example if someone decides that there should be a slight difference between rottenfood and fu_mulch.
 
 Sure the old code could just modify both tables to add new table entries but this way we don't need to mess with the code as much.
 
